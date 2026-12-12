@@ -62,7 +62,7 @@ netguard-ai/
 ```env
 PORT=5000
 NODE_ENV=development
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=https://io-t-based-network-intrusion-detect.vercel.app
 MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/netguard_ai?retryWrites=true&w=majority&appName=NetGuardAI
 JWT_SECRET=your_long_random_jwt_secret
 JWT_EXPIRES_IN=7d
@@ -84,7 +84,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:5173` in your browser, register an analyst account, and log in to the **Network Security Dashboard**.
+Open `https://io-t-based-network-intrusion-detect.vercel.app` in your browser, register an analyst account, and log in to the **Network Security Dashboard**.
 
 ---
 

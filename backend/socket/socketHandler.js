@@ -11,7 +11,7 @@ let ioInstance = null;
 function initSocket(httpServer) {
   ioInstance = new Server(httpServer, {
     cors: {
-      origin: env.clientUrl === '*' ? '*' : [env.clientUrl, 'http://localhost:5173', 'http://localhost:3000'],
+      origin: env.clientUrl === '*' ? '*' : [env.clientUrl, 'https://io-t-based-network-intrusion-detect.vercel.app', 'https://io-t-based-network-intrusion-detect.vercel.app'],
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
       credentials: true,
     },

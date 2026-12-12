@@ -18,7 +18,7 @@ const app = express();
 app.use(helmet());
 app.use(
   cors({
-    origin: env.clientUrl === '*' ? '*' : [env.clientUrl, 'http://localhost:5173', 'http://localhost:3000'],
+    origin: env.clientUrl === '*' ? '*' : [env.clientUrl, 'https://io-t-based-network-intrusion-detect.vercel.app', 'https://io-t-based-network-intrusion-detect.vercel.app'],
     credentials: true,
   })
 );
