@@ -27,7 +27,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'https://iot-based-network-intrusion-detection.onrender.com',
         changeOrigin: true,
       },
     },

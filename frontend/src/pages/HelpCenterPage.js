@@ -82,7 +82,7 @@ export default function HelpCenterPage() {
             overflowX: 'auto',
             color: '#93c5fd',
           }}
-        >{`POST http://localhost:5000/api/traffic/ingest
+        >{`POST https://iot-based-network-intrusion-detection.onrender.com/api/traffic/ingest
 Headers:
   Content-Type: application/json
   x-sensor-api-key: <YOUR_SENSOR_API_KEY>

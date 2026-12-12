@@ -75,7 +75,7 @@ cd backend
 npm install
 npm run dev
 ```
-The Express + Socket.IO server starts on `http://localhost:5000`.
+The Express + Socket.IO server starts on `https://iot-based-network-intrusion-detection.onrender.com`.
 
 ### Step 3: Install Dependencies & Run Frontend
 Open a second terminal:
