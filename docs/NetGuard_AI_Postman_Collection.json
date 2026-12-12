@@ -1,0 +1,167 @@
+{
+  "info": {
+    "name": "NetGuard AI — IoT Network Intrusion Detection API",
+    "description": "Complete Postman collection for testing Authentication, IoT Devices CRUD, Traffic Ingestion, Node.js Intrusion Detection, Alerts, Analytics, and Settings.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "jwtToken", "value": "" },
+    { "key": "sensorApiKey", "value": "netguard_ai_dev_sensor_key_please_replace_for_production_2026" },
+    { "key": "deviceId", "value": "" },
+    { "key": "alertId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Register User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"SOC Analyst\",\n  \"email\": \"analyst@netguard.io\",\n  \"password\": \"SecurePass123\",\n  \"organization\": \"IoT SOC Lab\",\n  \"role\": \"analyst\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "3. Login User (Save jwtToken)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('jwtToken', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"analyst@netguard.io\",\n  \"password\": \"SecurePass123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "4. Add IoT Device",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.device && json.device._id) pm.collectionVariables.set('deviceId', json.device._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Warehouse Camera 01\",\n  \"ipAddress\": \"192.168.10.24\",\n  \"macAddress\": \"AA:BB:CC:DD:EE:01\",\n  \"deviceType\": \"Smart Camera\",\n  \"location\": \"Warehouse Bay A\",\n  \"firmwareVersion\": \"v2.4.0\",\n  \"bandwidthLimitMbps\": 60\n}"
+        },
+        "url": "{{baseUrl}}/devices"
+      }
+    },
+    {
+      "name": "5. List IoT Devices",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/devices"
+      }
+    },
+    {
+      "name": "6. Ingest Sensor Telemetry (Authorized Sensor)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-sensor-api-key", "value": "{{sensorApiKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceIp\": \"192.168.10.24\",\n  \"sourceIp\": \"192.168.10.24\",\n  \"destinationIp\": \"198.51.100.88\",\n  \"destinationPort\": 4444,\n  \"protocol\": \"TELNET\",\n  \"incomingBytes\": 12000,\n  \"outgoingBytes\": 64000,\n  \"packetsCount\": 150,\n  \"packetsPerSecond\": 40,\n  \"bandwidthMbps\": 5.5,\n  \"failedLoginCount\": 0\n}"
+        },
+        "url": "{{baseUrl}}/traffic/ingest"
+      }
+    },
+    {
+      "name": "7. Run Simulated Port Scan Demo",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scenarioType\": \"port_scan\",\n  \"deviceId\": \"{{deviceId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/detection/simulate"
+      }
+    },
+    {
+      "name": "8. List Intrusion Alerts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.alerts && json.alerts[0]) pm.collectionVariables.set('alertId', json.alerts[0]._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/alerts"
+      }
+    },
+    {
+      "name": "9. Resolve Alert",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"resolved\",\n  \"resolutionNotes\": \"Blocked suspicious source IP on gateway firewall.\"\n}"
+        },
+        "url": "{{baseUrl}}/alerts/{{alertId}}/resolve"
+      }
+    },
+    {
+      "name": "10. Get Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/analytics/dashboard"
+      }
+    }
+  ]
+}
